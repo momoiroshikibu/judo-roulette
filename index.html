@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柔道階級選択ルーレット - Paris 2024 Olympic Style</title>
+    <link rel="stylesheet" href="style-simple.css">
+</head>
+<body>
+    <div class="container">
+        <h1>柔道階級選択ルーレット</h1>
+        <div class="subtitle">Paris 2024 Olympic Style</div>
+        
+        <div class="roulette-container">
+            <div class="roulette-window">
+                <div class="center-indicator"></div>
+                <div class="weight-list" id="weightList">
+                    <!-- 階級リストは動的に生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="spinButton" class="spin-button">SPIN</button>
+        </div>
+        
+        <div class="result" id="result"></div>
+        
+        <div class="gender-select">
+            <label>
+                <input type="radio" name="gender" value="men" checked> 男子
+            </label>
+            <label>
+                <input type="radio" name="gender" value="women"> 女子
+            </label>
+            <label>
+                <input type="radio" name="gender" value="mixed"> 混合
+            </label>
+        </div>
+    </div>
+    
+    <script src="script-simple.js"></script>
+</body>
+</html>
