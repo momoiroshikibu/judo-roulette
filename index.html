@@ -26,6 +26,12 @@
         
         <div class="result" id="result"></div>
         
+        <div class="choices-input">
+            <label for="choicesTextarea">ルーレット選択肢 (改行区切り):</label>
+            <textarea id="choicesTextarea" placeholder="オプションを改行で区切って入力..."></textarea>
+            <button id="updateChoices" class="update-button">選択肢を更新</button>
+        </div>
+        
         <div class="gender-select">
             <label>
                 <input type="radio" name="gender" value="men" checked> 男子
@@ -35,6 +41,9 @@
             </label>
             <label>
                 <input type="radio" name="gender" value="mixed"> 混合
+            </label>
+            <label>
+                <input type="radio" name="gender" value="custom"> カスタム
             </label>
         </div>
     </div>

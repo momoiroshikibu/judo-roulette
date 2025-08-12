@@ -11,6 +11,7 @@ const weightClassesMixed = [
 ];
 
 let currentWeightClasses = weightClassesMen;
+let customChoices = [];
 let isSpinning = false;
 let animationId = null;
 let currentPosition = 0;
@@ -20,6 +21,8 @@ const weightListElement = document.getElementById('weightList');
 const spinButton = document.getElementById('spinButton');
 const resultElement = document.getElementById('result');
 const genderRadios = document.querySelectorAll('input[name="gender"]');
+const choicesTextarea = document.getElementById('choicesTextarea');
+const updateChoicesButton = document.getElementById('updateChoices');
 
 function updateWeightClasses() {
     const selectedGender = document.querySelector('input[name="gender"]:checked').value;
@@ -33,6 +36,9 @@ function updateWeightClasses() {
             break;
         case 'mixed':
             currentWeightClasses = weightClassesMixed;
+            break;
+        case 'custom':
+            currentWeightClasses = customChoices.length > 0 ? customChoices : ['選択肢を入力してください'];
             break;
     }
     
@@ -221,8 +227,32 @@ function finishSpin() {
 
 spinButton.addEventListener('click', startSpin);
 
+function updateCustomChoices() {
+    const textValue = choicesTextarea.value.trim();
+    if (textValue) {
+        customChoices = textValue.split('\n').filter(choice => choice.trim() !== '');
+    } else {
+        customChoices = [];
+    }
+    
+    // カスタムモードが選択されている場合は表示を更新
+    const selectedGender = document.querySelector('input[name="gender"]:checked').value;
+    if (selectedGender === 'custom') {
+        updateWeightClasses();
+    }
+}
+
 genderRadios.forEach(radio => {
     radio.addEventListener('change', updateWeightClasses);
+});
+
+updateChoicesButton.addEventListener('click', updateCustomChoices);
+
+choicesTextarea.addEventListener('input', () => {
+    const selectedGender = document.querySelector('input[name="gender"]:checked').value;
+    if (selectedGender === 'custom') {
+        updateCustomChoices();
+    }
 });
 
 document.addEventListener('keydown', (e) => {
