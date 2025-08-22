@@ -118,21 +118,17 @@ function startSpin() {
     // 最終的に選ばれる階級を決定
     selectedIndex = Math.floor(Math.random() * currentWeightClasses.length);
     
-    // 現在の位置をリセット（長時間使用した場合の位置ずれを防ぐ）
-    if (currentPosition > currentWeightClasses.length * 3) {
-        currentPosition = currentPosition % currentWeightClasses.length;
-        updatePosition();
-    }
+    // 現在の位置を正規化（0〜currentWeightClasses.lengthの範囲に収める）
+    // これにより2回目以降のスピンでも同じ速度を保つ
+    currentPosition = currentPosition % currentWeightClasses.length;
     
     // 総移動量を計算（2-3周分）
     const cycles = 2 + Math.random();
     const totalMove = Math.floor(cycles * currentWeightClasses.length);
     
     // ターゲット位置を計算
-    // extendedListでの実際の位置を考慮
-    // 最初に2要素分の余分な要素があるので、選択されたインデックス+2の位置から
-    // 複数サイクル分進んだ位置に移動
-    const targetPosition = 2 + selectedIndex + totalMove;
+    // 現在の正規化された位置から、選択されたインデックス+複数サイクル分進んだ位置に移動
+    const targetPosition = currentPosition + totalMove + (selectedIndex - (currentPosition % currentWeightClasses.length));
     
     console.log('選択された階級:', currentWeightClasses[selectedIndex]);
     console.log('目標位置:', targetPosition);
